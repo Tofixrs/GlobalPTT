@@ -23,7 +23,11 @@ cargo build --release
 
 Approve the shortcut request from the desktop portal. Hold the configured
 shortcut to unmute; releasing it mutes the virtual microphone. Set
-`GLOBALPTT_MIC` to a PipeWire object name to choose the captured source.
+Use the GlobalPTT tray icon's **Audio source** menu to choose a live PipeWire
+audio input. The menu refreshes its device list whenever it opens, so newly
+connected and removed devices are reflected. **System default** restores
+automatic routing. You can also set `GLOBALPTT_MIC` to a PipeWire object name
+to choose the initial source.
 Short confirmation tones play when push-to-talk is enabled and disabled.
 
 ## License
