@@ -52,6 +52,7 @@ fn load_loopback(context: &pw::context::ContextRc) -> anyhow::Result<()> {
             capture.props = {{
                 node.name = "globalptt_capture"
                 node.passive = true
+                node.force-quantum = 512
                 {target}
             }}
             playback.props = {{
@@ -59,6 +60,7 @@ fn load_loopback(context: &pw::context::ContextRc) -> anyhow::Result<()> {
                 node.description = "{FILTER_NAME}"
                 media.class = "Audio/Source"
                 node.virtual = true
+                node.force-quantum = 512
             }}
         }}"#
     ))?;
@@ -187,6 +189,9 @@ fn main() -> anyhow::Result<()> {
             *pw::keys::MEDIA_CATEGORY => "Playback",
             *pw::keys::MEDIA_ROLE => "Notification",
             *pw::keys::AUDIO_CHANNELS => "2",
+            // Keep this stream from driving the whole audio graph at its
+            // 64-frame default quantum, which can glitch on some systems.
+            *pw::keys::NODE_FORCE_QUANTUM => "512",
         },
     )?;
     let _tone_listener = tone_stream
